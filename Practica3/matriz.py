@@ -5,7 +5,7 @@ import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 # Ahora ya podemos importar directamente desde la carpeta hermana
-from funciones_externas.utils import leer_int, leer_float, crear_menu
+from Funciones_Externas.utils import leer_int, leer_float, crear_menu
 
 import numpy as np
 
