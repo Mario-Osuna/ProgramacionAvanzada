@@ -1,3 +1,5 @@
+from typing import List
+
 def leer_int(mensaje: str = "Introduce un numero entero") -> int:
     """
     Función auxiliar que lee un número entero del teclado.
@@ -11,12 +13,15 @@ def leer_int(mensaje: str = "Introduce un numero entero") -> int:
     Devuelve:
         int: El valor entero introducido por el usuario.
     """
+    if not isinstance(mensaje, str):
+        raise TypeError("El mensaje debe de ser una cadena de texto")
+
     while True:
-        try:
-            numero = int(input(mensaje))
-            return numero
-        except ValueError:
-            print("El numero introducido no es valido")
+            try:
+                numero = int(input(mensaje))
+                return numero
+            except ValueError:
+                print("El numero introducido no es valido")
 
 
 def leer_float(mensaje: str = "Introduce un numero decimal") -> float:
@@ -32,6 +37,9 @@ def leer_float(mensaje: str = "Introduce un numero decimal") -> float:
     Devuelve:
         El valor decimal introducido por el usuario (float)
     """
+    if not isinstance(mensaje, str):
+        raise TypeError("El mensaje debe de ser una cadena de texto")
+
     while True:
         try:
             numero = float(input(mensaje))
@@ -40,7 +48,7 @@ def leer_float(mensaje: str = "Introduce un numero decimal") -> float:
             print("El numero introducido no es valido")
 
 
-def crear_menu(opciones_menu: list) -> int:
+def crear_menu(opciones_menu: List[str]) -> int:
     """
     Función que muestra un menú de opciones y solicita al usuario
     que seleccione una opción válida.
@@ -52,6 +60,10 @@ def crear_menu(opciones_menu: list) -> int:
     Devuelve:
         El número de opción seleccionado por el usuario (int)
     """
+    if not isinstance(opciones_menu, list):
+        raise TypeError("Se espera una lista de opciones")
+    if len(opciones_menu)==0:
+        raise ValueError("La lista está vacia")
     
     while True:
         print("\nMenu de opciones:")
@@ -65,5 +77,18 @@ def crear_menu(opciones_menu: list) -> int:
             print("Seleccione una opcion valida")
 
        
+def leer_cadena(mensaje: str = "Introduce una nueva cadena") -> str:
+    """ 
+    Añada una nueva función leer_cadena(mensaje) que solicite al usuario 
+    que introduzca una cadena y valide que no esté vacía.
+    """
 
-        
+    if not isinstance(mensaje, str):
+        raise TypeError("El mensaje debe de ser una cadena de texto")
+    
+    while True:
+        cadena = input(mensaje).strip()
+        if len(cadena) > 0:
+            return cadena
+        else:
+            print("La cadena introducida está vacia")
