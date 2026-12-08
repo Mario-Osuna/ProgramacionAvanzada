@@ -2,7 +2,7 @@ import os
 import sys
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
-from Funciones_Externas.time_class import Time
+from Practica2.time_management import Time
 from Funciones_Externas.utils import crear_menu, leer_cadena, leer_int
 
 class Ficha:

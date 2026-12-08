@@ -1,4 +1,5 @@
 from typing import List
+import uuid
 
 def leer_int(mensaje: str = "Introduce un numero entero") -> int:
     """
@@ -92,3 +93,11 @@ def leer_cadena(mensaje: str = "Introduce una nueva cadena") -> str:
             return cadena
         else:
             print("La cadena introducida está vacia")
+
+def generar_id() -> str:
+    """
+    Genera un ID aleatorio con uuid4() y lo abreviamos a los primeros 8 caracteres
+    """
+    id = str(uuid.uuid4())
+    id_abreviado = id[:8]
+    return id_abreviado
