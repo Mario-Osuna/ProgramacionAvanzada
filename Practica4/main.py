@@ -4,6 +4,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
 from Practica2.time_management import Time
 from Funciones_Externas.utils import crear_menu, leer_cadena, leer_int
+from Practica2.time_management import Time, show_hour
 
 class Ficha:
     """
@@ -25,7 +26,7 @@ class Ficha:
         self.edad = edad
         if nacio is None:
             hora_defecto = Time()
-            hora_defecto.set_time(12, 0, 0, "AM")
+            hora_defecto._set_time(12, 0, 0, "AM")
             self.nacio: Time = hora_defecto
         else:
             self.nacio: Time = nacio
@@ -64,7 +65,7 @@ class Ficha:
         self.__nacio = valor
 
     def visualizar(self) -> None:
-        print(f"Nombre: {self.nombre}\nEdad: {self.edad}\nFecha Nacimiento:{self.nacio}")
+        print(f"Nombre: {self.nombre}\nEdad: {self.edad}\nFecha Nacimiento:{show_hour(self.nacio)}")
 
 class Empleado(Ficha):
 
@@ -208,7 +209,7 @@ def main():
             m = leer_int("Introduce los minutos: ")
             s = leer_int("Introduce los segundos: ")
             time_format = leer_cadena("Elige el formato entre AM, PM y 24 HOURS: ").strip().upper()
-            if nueva_hora.set_time(h, m, s, time_format):
+            if nueva_hora._set_time(h, m, s, time_format):
                 return nueva_hora
             print("Hora no válida")
 
