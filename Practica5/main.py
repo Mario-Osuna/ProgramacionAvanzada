@@ -8,6 +8,9 @@ from Funciones_Externas.utils import crear_menu, leer_cadena, leer_int, generar_
 
 def main():
     biblioteca = Library()
+    libro1 = Book("Don Quijote de la Mancha", "Miguel de Cervantes")
+
+    biblioteca.agregar_libros(libro1)
 
     menu: list = [
         "Añadir libro",
@@ -16,6 +19,7 @@ def main():
         "Realizar prestamo",
         "Realizar devolucion",
         "Mostrar todos los libros",
+        "Buscar un libro",
         "Salir"
     ]
 
@@ -45,6 +49,10 @@ def main():
             for libro in biblioteca.libros:
                 print(libro)
         elif opcion == 7:
+            buscar = leer_cadena("Que libro quiere buscar en el registro?: ")
+            libro_buscado = biblioteca.buscar_libro(buscar)
+            print(libro_buscado) if libro_buscado else print("El libro no ha sido encontrado")
+        elif opcion == 8:
             print("Programa acabado")
             break
 
