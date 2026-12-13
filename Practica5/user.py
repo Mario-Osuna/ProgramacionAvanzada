@@ -5,7 +5,7 @@ from Funciones_Externas.utils import generar_id
 
 class User:
 
-    def __init__(self, nombre: str, id: str | None = None, libros_prestados: list | None = None):
+    def __init__(self, nombre: str | None = None, id: str | None = None, libros_prestados: list | None = None):
         self.__nombre = nombre
         self.__id = generar_id() if not id else id #Esta bien escrita esta expresion?
         self.__libros_prestados = [] if libros_prestados is None else libros_prestados #Esta bien escrita esta expresion?
